@@ -1,6 +1,6 @@
 {
-  "versionCode": 11,
-  "versionName": "1.7",
+  "versionCode": 12,
+  "versionName": "1.8",
   "url": "https://github.com/AdamL2014/vidrift-vodoznak/raw/main/tv.apk",
-  "notes": "Přihlášení televize: naskenuj QR kamerou v aplikaci a pro potvrzení opiš kód. Oprava prázdné stránky."
+  "notes": "Oznámení o nových verzích, kontrola aktualizací při každém otevření a v Nastavení."
 }
