@@ -1,6 +1,6 @@
 {
-  "versionCode": 16,
-  "versionName": "1.12",
+  "versionCode": 17,
+  "versionName": "1.13",
   "url": "https://github.com/AdamL2014/vidrift-vodoznak/raw/main/tv.apk",
-  "notes": "Nové intro VidRiftu při spuštění."
+  "notes": "6 nových widgetů: nové video, Shorts, odpočet premiéry, zkratky, hledání a hudební tlačítko."
 }
