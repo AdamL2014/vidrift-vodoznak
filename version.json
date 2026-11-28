@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "1.11",
+  "versionCode": 16,
+  "versionName": "1.12",
   "url": "https://github.com/AdamL2014/vidrift-vodoznak/raw/main/tv.apk",
-  "notes": "Televize ve stylu Oneplay: boční lišta, zvětšené karty, detail filmu přes celou obrazovku a plynulé animace."
+  "notes": "Nové intro VidRiftu při spuštění."
 }
