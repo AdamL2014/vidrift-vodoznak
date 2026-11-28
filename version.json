@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "1.8",
+  "versionCode": 13,
+  "versionName": "1.9",
   "url": "https://github.com/AdamL2014/vidrift-vodoznak/raw/main/tv.apk",
-  "notes": "Oznámení o nových verzích, kontrola aktualizací při každém otevření a v Nastavení."
+  "notes": "Chat na mobilu jako chatovací aplikace, oprava pole pro psaní zprávy."
 }
