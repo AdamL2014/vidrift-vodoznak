@@ -1,6 +1,6 @@
 {
-  "versionCode": 14,
-  "versionName": "1.10",
+  "versionCode": 15,
+  "versionName": "1.11",
   "url": "https://github.com/AdamL2014/vidrift-vodoznak/raw/main/tv.apk",
-  "notes": "Na televizi se točí kolečko načítání a ukazuje, co se načítá. Když se video načítá dlouho, přepne se na 480p."
+  "notes": "Televize ve stylu Oneplay: boční lišta, zvětšené karty, detail filmu přes celou obrazovku a plynulé animace."
 }
