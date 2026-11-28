@@ -1,6 +1,6 @@
 {
-  "versionCode": 13,
-  "versionName": "1.9",
+  "versionCode": 14,
+  "versionName": "1.10",
   "url": "https://github.com/AdamL2014/vidrift-vodoznak/raw/main/tv.apk",
-  "notes": "Chat na mobilu jako chatovací aplikace, oprava pole pro psaní zprávy."
+  "notes": "Na televizi se točí kolečko načítání a ukazuje, co se načítá. Když se video načítá dlouho, přepne se na 480p."
 }
