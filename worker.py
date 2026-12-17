@@ -102,7 +102,7 @@ def smooth60(src, dst, short_max):
 def watermark(src, dst, logo, username, short_max):
     w, h, dur = probe(src)
     tw, th = target(w, h, short_max)
-    s = max(14, round(min(tw, th) * 0.045))       # velikost písma
+    s = max(12, round(min(tw, th) * 0.027))       # velikost písma (menší, ať neruší)
     ls = round(s * 1.05)                            # velikost loga
     pad = round(s * 0.6)
     a = "lt(mod(t\\,8)\\,4)"                         # 0–4 s vlevo nahoře, 4–8 s vpravo dole
@@ -111,14 +111,14 @@ def watermark(src, dst, logo, username, short_max):
     vw = text_width('VidRift', s)                   # šířka nápisu, aby logo sedělo i vpravo
     gap = round(s * 0.3)
     s2 = round(s * 0.62)
-    txt = f"fontfile={FONT}:fontcolor=white@0.8:shadowcolor=black@0.7:shadowx=2:shadowy=2"
+    txt = f"fontfile={FONT}:fontcolor=white@0.6:shadowcolor=black@0.5:shadowx=2:shadowy=2"
     # vlevo nahoře
     ly1 = pad; ty1 = pad + round((ls - s) / 2); uy1 = pad + ls + round(s * 0.2)
     # vpravo dole
     uy2 = f"h-{pad}-{s2}"; ty2 = f"h-{pad}-{s2}-{round(s * 0.35)}-{s}"; ly2 = f"H-{pad}-{s2}-{round(s * 0.35)}-{s}-{round((ls - s) / 2)}"
     fc = (
         f"[0:v]scale={tw}:{th},setsar=1[v0];"
-        f"[1:v]scale={ls}:{ls},format=rgba,colorchannelmixer=aa=0.85,split[lg1][lg2];"
+        f"[1:v]scale={ls}:{ls},format=rgba,colorchannelmixer=aa=0.6,split[lg1][lg2];"
         f"[v0][lg1]overlay=x={pad}:y={ly1}:enable='{a}'[v1];"
         f"[v1][lg2]overlay=x=W-{pad}-{vw}-{gap}-{ls}:y={ly2}:enable='{b}'[v2];"
         f"[v2]drawtext={txt}:fontsize={s}:text='VidRift':x={pad + ls + gap}:y={ty1}:enable='{a}',"
