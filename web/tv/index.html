@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidRift pro televizi</title>
+<meta name="theme-color" content="#07060d">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/tv/tv.css">
+<script src="/tv/tv.js" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main class="tvp">
+  <img src="/icons/icon-192.png" alt="" width="96" height="96">
+  <h1 class="disp">VidRift <b>pro televizi</b></h1>
+  <p class="mu" id="lead">Stáhni si aplikaci přímo do televize. Ovládáš ji šipkami na ovladači.</p>
+
+  <div class="tvp-btns">
+    <a class="tvp-btn pri" id="dl" href="/download/VidRift.apk" download="VidRift.apk">⬇&nbsp; Stáhnout VidRift do TV</a>
+    <a class="tvp-btn" id="web" href="/?tv=1#/videa">▶&nbsp; Spustit VidRift hned (bez stažení)</a>
+  </div>
+
+  <ol class="tvp-steps" id="steps">
+    <li><b>Stáhni</b> – klikni na „Stáhnout VidRift do TV“.</li>
+    <li><b>Otevři soubor</b> – po stažení klikni na <i>VidRift.apk</i> (ve stažených souborech prohlížeče).</li>
+    <li><b>Povol instalaci</b> – když se TV zeptá, povol „instalaci neznámých aplikací“ pro tento prohlížeč a klikni <i>Instalovat</i>.</li>
+    <li><b>Přihlas se</b> – otevři VidRift, na TV se ukáže QR kód. Naskenuj ho telefonem a jsi přihlášený. 📱➜📺</li>
+  </ol>
+  <p class="mu tvp-note" id="note"></p>
+
+  <section class="tvp-sam" id="samsung" aria-labelledby="sam-t">
+    <h2 id="sam-t" class="disp">📺 Samsung: VidRift jako aplikace (přes telefon)</h2>
+    <p class="mu">Samsung neumí .apk, ale umí aplikace <b>.wgt</b>. Nainstaluješ ji z telefonu přes program <b>Apps2Samsung</b>. Stačí to udělat jednou.</p>
+    <ol class="tvp-steps">
+      <li><b>Zjisti IP telefonu</b> – v telefonu: <i>Nastavení → Wi-Fi → tvoje síť → IP adresa</i> (např. 192.168.0.25). Telefon i TV musí být na <b>stejné Wi-Fi</b>.</li>
+      <li><b>Zapni vývojářský režim na TV</b> – na ovladači <i>Home → Aplikace</i>, zadej <b>12345</b> (čísla vyvoláš tlačítkem 123). Přepni <i>Developer mode</i> na <b>On</b>, do <i>Host PC IP</i> napiš IP telefonu a TV <b>vypni a zapni</b>.</li>
+      <li><b>Stáhni do telefonu Apps2Samsung</b> (pro Android) z adresy <span class="tvurl">github.com/Jellyfin2Samsung/Samsung-Jellyfin-Installer/releases</span> a nainstaluj.</li>
+      <li><b>Stáhni do telefonu VidRift pro Samsung</b>: <a class="tvurl" href="/download/VidRift.wgt" download="VidRift.wgt">vidriftvideo.netlify.app/download/VidRift.wgt</a></li>
+      <li><b>Nainstaluj</b> – v Apps2Samsung vyber svoji TV, zvol <i>vlastní .wgt</i> → <b>VidRift.wgt</b> → <i>Instalovat</i>. Poprvé se přihlásíš k účtu Samsung (aplikace si vytvoří podpis).</li>
+      <li><b>Hotovo!</b> VidRift najdeš na TV mezi aplikacemi. Otevři ho, naskenuj QR kód telefonem a jsi přihlášený. 🎉</li>
+    </ol>
+    <p class="mu tvp-note">Apps2Samsung je program od komunity, ne od Samsungu ani VidRiftu. Když se nic nenajde, zkontroluj, že je zapnutý vývojářský režim a IP telefonu sedí. Vývojářský režim můžeš potom zase vypnout.</p>
+  </section>
+</main>
+</body>
+</html>

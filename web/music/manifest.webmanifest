@@ -1,0 +1,25 @@
+{
+  "id": "/music/",
+  "name": "VidRift Music",
+  "short_name": "Music",
+  "description": "Hudba z VidRiftu: přehrávání na pozadí, fronta, náhodné pořadí, odeslání do televize.",
+  "lang": "cs",
+  "dir": "ltr",
+  "start_url": "/music/?source=pwa",
+  "scope": "/music/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07060d",
+  "theme_color": "#07060d",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "/music/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/music/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/music/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/music/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Uložené", "url": "/music/?tab=ulozene", "icons": [{ "src": "/music/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "To se mi líbí", "url": "/music/?tab=libi", "icons": [{ "src": "/music/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

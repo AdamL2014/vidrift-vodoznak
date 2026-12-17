@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidRift</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/embed/embed.css">
+<script src="/embed/embed.js" defer></script>
+</head>
+<body>
+<div class="em" id="em">
+  <video id="v" playsinline preload="none" controlslist="nodownload" disablepictureinpicture></video>
+  <img class="em-img" id="em-img" alt="" hidden>
+  <div class="em-top"><a class="em-logo" id="em-link" href="https://vidriftvideo.netlify.app/" target="_blank" rel="noopener" title="Otevřít na VidRiftu"><img src="/icons/icon-192.png" alt="VidRift"></a><span class="em-t" id="em-t">Načítám…</span></div>
+  <button class="em-play" id="em-play" type="button" aria-label="Přehrát"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+  <div class="em-load" id="em-load" hidden></div>
+  <div class="em-ctl" id="em-ctl" hidden>
+    <input class="em-seek" id="em-seek" type="range" min="0" max="1000" value="0" aria-label="Posun ve videu">
+    <div class="em-row">
+      <button type="button" id="b-play" aria-label="Pauza"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="p-ico" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+      <button type="button" id="b-mute" aria-label="Ztlumit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path id="m-wave" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      <span class="em-time" id="em-time">0:00 / 0:00</span>
+      <span class="em-grow"></span>
+      <button type="button" class="lock" data-what="rychlost" aria-label="Rychlost (po přihlášení)"><b>1×</b></button>
+      <button type="button" class="lock" data-what="kvalitu" aria-label="Kvalita (po přihlášení)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      <button type="button" class="lock" data-what="titulky" aria-label="Titulky (po přihlášení)"><b>CC</b></button>
+      <a class="em-vr" id="em-vr" href="https://vidriftvideo.netlify.app/" target="_blank" rel="noopener">VidRift</a>
+      <button type="button" id="b-full" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <div class="em-gate" id="em-gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
+    <div class="em-gate-box">
+      <h2 id="gate-t">Přihlas se na VidRiftu</h2>
+      <p id="gate-p">Rychlost, kvalitu a další nastavení změníš po přihlášení.</p>
+      <div class="em-gate-row"><a class="em-btn pri" id="gate-go" href="https://vidriftvideo.netlify.app/" target="_blank" rel="noopener">Přihlásit se</a><button class="em-btn" id="gate-x" type="button">Zpět k videu</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

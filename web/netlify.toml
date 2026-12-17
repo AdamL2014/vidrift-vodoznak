@@ -1,0 +1,37 @@
+# Bezpečnostní hlavičky. Vložené video (/embed/) smí být v rámečku na cizích webech, zbytek webu ne.
+[[headers]]
+for = "/*"
+  [headers.values]
+  Content-Security-Policy = "default-src 'self'; img-src 'self' data: blob: https://okcnditfcurqegbeshqc.supabase.co; media-src 'self' blob: https://okcnditfcurqegbeshqc.supabase.co https://s3.eu-central-003.backblazeb2.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' https://okcnditfcurqegbeshqc.supabase.co https://s3.eu-central-003.backblazeb2.com wss://okcnditfcurqegbeshqc.supabase.co; manifest-src 'self'; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'"
+  X-Frame-Options = "DENY"
+  X-Content-Type-Options = "nosniff"
+  Referrer-Policy = "strict-origin-when-cross-origin"
+  Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=(), usb=()"
+  Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+  Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+
+[[headers]]
+for = "/embed/*"
+  [headers.values]
+  Content-Security-Policy = "default-src 'self'; img-src 'self' data: https://okcnditfcurqegbeshqc.supabase.co; media-src https://s3.eu-central-003.backblazeb2.com; style-src 'self'; script-src 'self'; connect-src https://okcnditfcurqegbeshqc.supabase.co; base-uri 'self'; object-src 'none'; form-action 'none'; frame-ancestors *"
+  X-Frame-Options = "ALLOWALL"
+
+[[headers]]
+for = "/sw.js"
+  [headers.values]
+  Cache-Control = "no-cache"
+
+[[headers]]
+for = "/music/sw.js"
+  [headers.values]
+  Cache-Control = "no-cache"
+
+[[headers]]
+for = "/manifest.webmanifest"
+  [headers.values]
+  Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+for = "/music/manifest.webmanifest"
+  [headers.values]
+  Content-Type = "application/manifest+json; charset=utf-8"
