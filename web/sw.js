@@ -1,5 +1,5 @@
 /* VidRift service worker: offline obálka aplikace (nejdřív síť, pak mezipaměť). Data a videa ze serveru se NEUKLÁDAJÍ. */
-const VERSION = 'vidrift-v42';
+const VERSION = 'vidrift-v43';
 const SHELL = [
   '/',
   '/index.html',
@@ -27,7 +27,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('vidrift-v42') && k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('vidrift-v43') && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
