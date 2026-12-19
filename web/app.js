@@ -309,7 +309,8 @@
     tv: { title: 'Přihlásit televizi', ph: 'Hledání vypnuto', render: locked(renderTvApprove, 'tv', 'Přihlásit televizi'), nav: 'nastaveni' },
     nenalezeno: { title: 'Stránka nenalezena', ph: 'Hledat videa…', render: render404, nav: 'videa' },
     nastaveni: { title: 'Nastavení', ph: 'Hledání vypnuto', render: renderSettings },
-    studio: { title: 'VidRift Studio', ph: 'Hledat ve svých videích…', render: renderStudio }
+    studio: { title: 'VidRift Studio', ph: 'Hledat ve svých videích…', render: renderStudio },
+    adrrexai: { title: 'Přihlášení přes AdrrexAI', ph: 'Hledání vypnuto', render: renderAdrrexAI, nav: 'videa' }
   };
 
   const head = (id, title, sub) => [
@@ -485,8 +486,95 @@
       el('h2', { id: 'sheet-title', class: 'disp', text: mode === 'login' ? 'Přihlášení' : 'Nový účet' }),
       el('div', { class: 'tabs', role: 'tablist' }, tab('login', 'Přihlásit'), tab('signup', 'Registrovat')),
       form,
+      el('div', { class: 'or-line', 'aria-hidden': 'true' }, el('span', { text: 'nebo' })),
+      el('button', { class: 'btn axbtn', type: 'button', text: 'Přihlásit přes AdrrexAI', onclick: startAdrrexAI }),
       el('button', { class: 'btn ghost sm', type: 'button', text: 'Zavřít', onclick: closeSheet })
     );
+  }
+
+  /* ---------- Přihlásit přes AdrrexAI (OpenID Connect, kód + PKCE řeší server: edge funkce adrrexai-login) ----------
+     Prohlížeč VidRiftu nikdy nevidí heslo ani tokeny AdrrexAI. Z návratu dostane jen jednorázový lístek, který si u serveru
+     vymění za přihlášení do VidRiftu. */
+  const AX_FN = SB_URL + '/functions/v1/adrrexai-login';
+  const AX_ERR = {
+    denied: 'Přihlášení přes AdrrexAI jsi zamítl. Nic se nestalo.',
+    expired: 'Přihlášení vypršelo. Zkus to prosím znovu.',
+    bad_state: 'Přihlášení se nepodařilo ověřit (možná ses vracel v jiném okně nebo prohlížeči). Zkus to znovu.',
+    bad_token: 'AdrrexAI vrátil neplatné přihlášení. Zkus to znovu.',
+    bad_ticket: 'Odkaz pro přihlášení je neplatný. Zkus to znovu.',
+    provider: 'AdrrexAI teď nejde použít. Zkus to za chvíli.',
+    not_configured: 'Přihlášení přes AdrrexAI ještě není zapnuté.',
+    needs_signup: 'Nejdřív dokonči založení účtu.',
+    already_linked: 'Tenhle účet AdrrexAI už je propojený. Přihlas se znovu.',
+    signup_failed: 'Účet se nepodařilo založit. Zkus jiné jméno kanálu.',
+    offline: 'Jsi offline. Připoj se k internetu a zkus to znovu.'
+  };
+  const axErr = (k) => AX_ERR[k] || ERR[k] || 'Přihlášení přes AdrrexAI se nepodařilo.';
+  function startAdrrexAI() {
+    if (!navigator.onLine) { toast(AX_ERR.offline, true); return; }
+    const ret = /^#\/[\w\-/]{0,80}$/.test(location.hash) && !location.hash.startsWith('#/adrrexai') ? location.hash : '#/videa';
+    location.assign(AX_FN + '?start=1&return=' + encodeURIComponent(ret));
+  }
+  async function axPost(body) {
+    let r;
+    try { r = await fetch(AX_FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify(body) }); }
+    catch (e) { throw new Error('offline'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'provider');
+    return j;
+  }
+  async function axFinish(j, ret) {
+    const { error } = await sb.auth.verifyOtp({ token_hash: j.token_hash, type: j.type || 'magiclink' });
+    if (error) throw new Error('expired');
+    toast('Přihlášeno přes AdrrexAI. Vítej!');
+    location.replace(location.pathname + (ret || '#/videa'));
+  }
+  function renderAdrrexAI(root) {
+    const q = new URLSearchParams((location.hash.split('?')[1]) || '');
+    const ticket = q.get('t') || '', e = q.get('e'), ret = /^#\/[\w\-/]{0,80}$/.test(q.get('r') || '') ? q.get('r') : '#/videa';
+    // lístek hned smazat z adresního řádku a historie
+    try { history.replaceState(null, '', location.pathname + '#/adrrexai'); } catch (x) {}
+    const box = el('div', { class: 'axbox' });
+    put(root, ...head('adrrexai', 'Přihlášení přes AdrrexAI'), box);
+    const fail = (k) => put(box, el('p', { class: 'err', role: 'alert', text: axErr(k) }),
+      el('div', { class: 'row' }, el('button', { class: 'btn pri', type: 'button', text: 'Zkusit znovu', onclick: startAdrrexAI }), el('a', { class: 'btn ghost', href: '#/videa', text: 'Zpět' })));
+    if (e) { fail(e); return; }
+    if (!ticket) { if (state.me) location.replace(location.pathname + '#/videa'); else fail('bad_ticket'); return; }
+    put(box, loading());
+    (async () => {
+      const info = await axPost({ action: 'info', ticket });
+      if (!info.new) { await axFinish(await axPost({ action: 'redeem', ticket }), ret); return; }
+      // první přihlášení: VidRift potřebuje jméno kanálu a datum narození (platforma je od 10 let)
+      const err = el('div', { class: 'err', role: 'alert' });
+      const uname = el('input', { type: 'text', required: true, minlength: '3', maxlength: '20', pattern: '[a-z0-9_]{3,20}', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' });
+      uname.addEventListener('input', () => { uname.value = uname.value.toLowerCase().replace(/[^a-z0-9_]/g, ''); });
+      const dname = el('input', { type: 'text', required: true, maxlength: '40', value: info.name || '' });
+      const bdate = el('input', { type: 'date', required: true, max: new Date().toISOString().slice(0, 10), min: '1900-01-01' });
+      const pmail = el('input', { type: 'email', maxlength: '120', autocomplete: 'off' });
+      const parentBox = el('label', { class: 'field', hidden: true }, el('span', { text: 'E-mail rodiče (pod 15 let povinný)' }), pmail);
+      const ageOf = () => { if (!bdate.value) return null; const b = new Date(bdate.value + 'T00:00:00'), n = new Date(); let a = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--; return a; };
+      bdate.addEventListener('change', () => { const a = ageOf(); parentBox.hidden = !(a != null && a >= 10 && a < 15); pmail.required = !parentBox.hidden; });
+      const rules = el('input', { type: 'checkbox', required: true });
+      const submit = el('button', { class: 'btn pri', type: 'submit', text: 'Dokončit a přihlásit' });
+      put(box, el('p', { class: 'mu', text: 'Tvůj účet AdrrexAI je ověřený. Ještě potřebujeme pár údajů pro VidRift – jen poprvé.' }),
+        el('form', { class: 'sheet', style: 'padding:0', onsubmit: async (ev) => {
+          ev.preventDefault(); err.textContent = '';
+          const a = ageOf();
+          if (!/^[a-z0-9_]{3,20}$/.test(uname.value)) { err.textContent = 'Jméno kanálu: 3 až 20 znaků, jen malá písmena bez diakritiky, čísla a _.'; return; }
+          if (a == null || a > 120) { err.textContent = 'Zadej správné datum narození.'; return; }
+          if (a < 10) { err.textContent = 'VidRift je od 10 let. Počkej prosím, až ti bude 10.'; return; }
+          if (a < 15 && !pmail.value.trim()) { err.textContent = 'Zadej e-mail rodiče.'; return; }
+          submit.disabled = true;
+          try { await axFinish(await axPost({ action: 'signup', ticket, username: uname.value, display_name: dname.value.trim(), birth_date: bdate.value, parent_email: a < 15 ? pmail.value.trim() : '' }), ret); }
+          catch (x) { submit.disabled = false; err.textContent = x.message === 'username_taken' ? 'Jméno @' + uname.value + ' už má někdo jiný.' : axErr(x.message); }
+        } },
+        el('label', { class: 'field' }, el('span', { text: 'Jméno kanálu (adresa)' }), uname),
+        el('label', { class: 'field' }, el('span', { text: 'Zobrazované jméno' }), dname),
+        el('label', { class: 'field' }, el('span', { text: 'Datum narození' }), bdate, el('small', { text: 'VidRift je od 10 let. Datum neuvidí nikdo jiný.' })),
+        parentBox,
+        el('label', { class: 'check' }, rules, el('span', { text: 'Souhlasím s pravidly: nic nelegálního, žádné cizí osobní údaje, žádné šikanování.' })),
+        err, submit));
+    })().catch((x) => fail(x.message));
   }
 
   /* ---------- nahrávání videa ---------- */
@@ -3514,6 +3602,7 @@
   }
   function welcomeGate() {
     if (state.me) return;
+    if (location.hash.startsWith('#/adrrexai')) return; // návrat z „Přihlásit přes AdrrexAI“ – formulář nesmí nic překrýt
     if (document.documentElement.classList.contains('tv')) { tvLogin(); return; }
     let ok = false;
     try { ok = localStorage.getItem('vr-terms') === '1'; } catch (_) { /* bez úložiště */ }
@@ -3584,7 +3673,7 @@
   /* Intro jako video (AdrrexStudio, 4,5 s). Když se nepovede přehrát, pustí se původní animované intro. */
   function playIntroVideo() {
     return new Promise((done) => {
-      if (pref('intro', '1') === '0' || new URLSearchParams(location.search).get('source') === 'widget') { done(); return; }
+      if (pref('intro', '1') === '0' || new URLSearchParams(location.search).get('source') === 'widget' || location.hash.startsWith('#/adrrexai')) { done(); return; }
       const slow = document.documentElement.classList.contains('tv') || (navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || '')) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
       const v = el('video', { class: 'intro-vid', playsinline: true, preload: 'auto', src: slow ? '/media/intro-sd.mp4' : '/media/intro.mp4' });
       const skip = el('div', { class: 'intro-skip', text: 'Klepni pro přeskočení' });

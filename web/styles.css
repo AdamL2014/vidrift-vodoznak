@@ -1126,3 +1126,10 @@ html.tv .intro-skip{animation:fadein .4s 1.2s forwards!important}
 .vp-intro-skip{position:absolute;right:20px;bottom:90px;z-index:7;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .vp-intro-skip:hover{background:rgba(255,255,255,.2)}
 .vp-wm{display:none!important}
+/* Přihlásit přes AdrrexAI */
+.or-line{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--mu,#a7a3bd);font-size:13px}
+.or-line::before,.or-line::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.14)}
+.axbtn{width:100%;margin-bottom:8px;border:1px solid rgba(124,92,255,.6);background:rgba(124,92,255,.14)}
+.axbtn:hover{background:rgba(124,92,255,.28)}
+.axbox{max-width:460px}
+.axbox .row{display:flex;gap:10px;margin-top:12px}
